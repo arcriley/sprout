@@ -10,13 +10,13 @@
 
 Download the latest sprout.efi release from the [GitHub releases page](https://github.com/edera-dev/sprout/releases).
 For x86_64 systems, download the `sprout-x86_64.efi` file, and for ARM systems, download the `sprout-aarch64.efi` file.
-Copy the downloaded `sprout.efi` file to `/boot/efi/EFI/boot/sprout.efi` on your EFI System Partition.
+Copy the downloaded file to `/boot/efi/EFI/boot/sprout.efi` on your EFI System Partition.
 
 Additionally, you will want to install the `efifs` package, which provides the filesystem support for Sprout.
 
 ```bash
 # Install the efifs package which provides filesystem support for Sprout.
-$ apk install efifs
+$ apk add efifs
 ```
 
 ## Step 2: Configure Sprout
@@ -102,10 +102,12 @@ You will need to install the `efibootmgr` package:
 $ apk add efibootmgr
 ```
 
-Once `efibootmgr` is installed, find the partition device of your EFI System Partition and run the following:
+Once `efibootmgr` is installed, find the disk and partition number of your EFI System Partition and run the following.
+For example, if your EFI System Partition is `/dev/nvme0n1p1`, the disk is `/dev/nvme0n1` and the partition
+number is `1`:
 
 ```bash
-$ efibootmgr -d /dev/esp_partition_here -C -L 'Sprout' -l '\EFI\boot\sprout.efi'
+$ efibootmgr -d /dev/BLOCK_DEVICE -p PARTITION_NUMBER -C -L 'Sprout' -l '\EFI\boot\sprout.efi'
 ```
 
 This will add a new entry to your EFI boot menu called `Sprout` that will boot Sprout with your configuration.
